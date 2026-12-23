@@ -30,7 +30,7 @@ theme_bellabeat <- function() {
     )
 }
 
-caption_txt <- "Source: Fitbit Fitabase data, Apr 12 2016 to May 12 2016"
+caption_txt <- "Source: Fitbit Fitabase data, full days from Apr 12 2016 to May 11 2016"
 
 save_fig <- function(plot, name, w = 9, h = 5.5) {
   ggsave(file.path(fig_dir, name), plot, width = w, height = h, dpi = 200, bg = "white")
@@ -39,7 +39,8 @@ save_fig <- function(plot, name, w = 9, h = 5.5) {
 coverage <- read_csv(here("data", "processed", "summary_dataset_coverage.csv"),
                      show_col_types = FALSE)
 engagement <- read_csv(here("data", "processed", "summary_engagement_segments.csv"),
-                       show_col_types = FALSE)
+                       show_col_types = FALSE) |>
+  mutate(engagement_segment = fct_reorder(engagement_segment, avg_days_logged, .desc = TRUE))
 weekday <- read_csv(here("data", "processed", "summary_weekday_participant.csv"),
                     show_col_types = FALSE) |>
   mutate(
@@ -48,6 +49,8 @@ weekday <- read_csv(here("data", "processed", "summary_weekday_participant.csv")
       levels = c("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
     )
   )
+weekday_differences <- read_csv(here("data", "processed", "summary_weekday_differences.csv"),
+                                show_col_types = FALSE)
 hourly <- read_csv(here("data", "processed", "summary_hourly_participant.csv"),
                    show_col_types = FALSE)
 sleep_association <- read_csv(here("data", "processed", "summary_sleep_association.csv"),
@@ -57,6 +60,11 @@ activity_mix <- read_csv(here("data", "processed", "summary_activity_mix.csv"),
                          show_col_types = FALSE)
 participant_metrics <- read_csv(here("data", "processed", "summary_participant_metrics.csv"),
                                 show_col_types = FALSE)
+
+activity_users <- max(coverage$unique_users)
+high_users <- engagement$users[str_starts(engagement$engagement_segment, "High")]
+sleep_day_metric <- "Sedentary hours on days with a sleep record"
+sedentary <- filter(participant_metrics, metric == sleep_day_metric)
 
 p1 <- ggplot(coverage, aes(x = reorder(dataset, unique_users), y = unique_users, fill = dataset)) +
   geom_col(width = 0.7, show.legend = FALSE) +
@@ -81,7 +89,10 @@ p1 <- ggplot(coverage, aes(x = reorder(dataset, unique_users), y = unique_users,
   )) +
   labs(
     title = "Coverage drops outside core activity tracking.",
-    subtitle = "Daily and hourly activity data cover 33 users, but sleep and weight logging are less complete.",
+    subtitle = str_glue(
+      "Activity data cover {activity_users} users. ",
+      "Sleep and weight logging are less complete."
+    ),
     x = NULL, y = "Unique users",
     caption = caption_txt
   ) +
@@ -94,8 +105,11 @@ p2 <- ggplot(engagement, aes(x = engagement_segment, y = users, fill = engagemen
   geom_text(aes(label = users), vjust = -0.4, size = 4) +
   scale_fill_manual(values = unname(c(pal["coral"], pal["gold"], pal["teal"]))) +
   labs(
-    title = "Most users log activity consistently across the month.",
-    subtitle = "29 of 33 users recorded activity on at least 25 days, but that consistency does not extend to all wellness behaviors.",
+    title = "Most users wore the band on most days of the month.",
+    subtitle = str_glue(
+      "{high_users} of {activity_users} users have at least 25 full days. ",
+      "Days without wear and each last day are not counted."
+    ),
     x = NULL, y = "Users",
     caption = caption_txt
   ) +
@@ -140,7 +154,10 @@ save_fig(p4, "04_hourly_steps.png")
 
 p5 <- ggplot(
   sleep_association,
-  aes(x = estimate_hours_per_1000_steps, y = reorder(estimand, estimate_hours_per_1000_steps))
+  aes(
+    x = estimate_hours_per_1000_steps,
+    y = fct_rev(str_remove(estimand, " association"))
+  )
 ) +
   geom_vline(xintercept = 0, color = pal["mist"], linewidth = 1) +
   geom_errorbar(
@@ -150,6 +167,7 @@ p5 <- ggplot(
     color = pal["slate"]
   ) +
   geom_point(size = 3.2, color = pal["coral"]) +
+  facet_wrap(~sleep_night, ncol = 1) +
   scale_x_continuous(labels = label_number(accuracy = 0.01)) +
   labs(
     title = "The activity and sleep relationship is uncertain.",
@@ -161,13 +179,23 @@ p5 <- ggplot(
 
 save_fig(p5, "05_sleep_by_steps.png")
 
-p6 <- ggplot(activity_mix, aes(activity_type, avg_minutes, fill = activity_type)) +
+p6 <- activity_mix |>
+  mutate(activity_type = fct_inorder(activity_type)) |>
+  ggplot(aes(activity_type, avg_minutes, fill = activity_type)) +
   geom_col(width = 0.7, show.legend = FALSE) +
   geom_text(aes(label = round(avg_minutes)), vjust = -0.4, size = 4) +
-  scale_fill_manual(values = unname(c(pal["slate"], pal["mist"], pal["gold"], pal["coral"]))) +
+  scale_fill_manual(
+    values = unname(c(pal["mist"], pal["slate"], pal["teal"], pal["gold"], pal["coral"]))
+  ) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.08))) +
   labs(
-    title = "Sedentary time dominates the average day.",
-    subtitle = "Average minutes per day by activity intensity",
+    title = str_glue(
+      "With the night recorded, about {round(sedentary$estimate)} hours of the day are sedentary."
+    ),
+    subtitle = str_glue(
+      "Average minutes per day by activity type, {activity_mix$participants[1]} users, ",
+      "days with a sleep record only"
+    ),
     x = NULL, y = "Average minutes",
     caption = caption_txt
   ) +
@@ -176,13 +204,9 @@ p6 <- ggplot(activity_mix, aes(activity_type, avg_minutes, fill = activity_type)
 save_fig(p6, "06_activity_mix.png")
 
 p7_data <- participant_metrics |>
-  filter(metric %in% c("Average daily steps", "Average sedentary hours")) |>
+  filter(metric %in% c("Average daily steps", sleep_day_metric)) |>
   mutate(
-    display_metric = recode(
-      metric,
-      "Average daily steps" = "Daily steps",
-      "Average sedentary hours" = "Sedentary hours"
-    )
+    display_metric = str_glue("{metric} ({participants} users)")
   )
 
 p7 <- ggplot(p7_data, aes(estimate, 1)) +
@@ -194,7 +218,7 @@ p7 <- ggplot(p7_data, aes(estimate, 1)) +
   ) +
   geom_point(size = 3.2, color = pal["teal"]) +
   facet_wrap(~display_metric, scales = "free_x", ncol = 1) +
-  scale_y_continuous(breaks = NULL) +
+  scale_y_continuous(breaks = NULL, limits = c(0.5, 1.5)) +
   labs(
     title = "Participant weighted behavior estimates remain imprecise.",
     subtitle = "Means and 95% participant bootstrap intervals",
@@ -205,4 +229,30 @@ p7 <- ggplot(p7_data, aes(estimate, 1)) +
 
 save_fig(p7, "07_participant_uncertainty.png")
 
-message("Saved seven figures to output/figures/")
+p8 <- ggplot(
+  weekday_differences,
+  aes(avg_difference_steps, fct_reorder(compared_with, avg_difference_steps))
+) +
+  geom_vline(xintercept = 0, color = pal["mist"], linewidth = 1) +
+  geom_errorbar(
+    aes(xmin = ci_low, xmax = ci_high),
+    orientation = "y",
+    width = 0.16,
+    color = pal["slate"]
+  ) +
+  geom_point(size = 3.2, color = pal["coral"]) +
+  scale_x_continuous(labels = comma) +
+  labs(
+    title = str_glue("{weekday_differences$highest_day[1]} compared with each other day, same people."),
+    subtitle = str_glue(
+      "Extra steps on {weekday_differences$highest_day[1]}, paired within each person, ",
+      "with 95% participant bootstrap intervals"
+    ),
+    x = "Difference in average steps", y = NULL,
+    caption = caption_txt
+  ) +
+  theme_bellabeat()
+
+save_fig(p8, "08_weekday_differences.png")
+
+message("Saved eight figures to output/figures/")

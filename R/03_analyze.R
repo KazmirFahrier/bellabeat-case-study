@@ -25,7 +25,7 @@ overview <- tibble(
     "median_daily_steps",
     "avg_daily_calories",
     "avg_daily_active_minutes",
-    "avg_daily_sedentary_hours",
+    "avg_sedentary_hours_sleep_days",
     "share_days_meeting_10k_steps",
     "share_days_with_sleep_logs",
     "avg_sleep_hours_logged_days"
@@ -40,7 +40,7 @@ overview <- tibble(
     round(median(daily$total_steps), 1),
     round(mean(daily$calories), 1),
     round(mean(daily$active_minutes), 1),
-    round(mean(daily$sedentary_hours), 2),
+    round(mean(daily$sedentary_hours_sleep_days, na.rm = TRUE), 2),
     round(mean(daily$step_goal_achieved), 3),
     round(mean(daily$sleep_logged), 3),
     round(mean(daily$sleep_hours[daily$sleep_logged], na.rm = TRUE), 2)
@@ -87,31 +87,34 @@ sleep_by_steps <- daily |>
     .groups = "drop"
   )
 
+# Where the 24 hours go. Only days with a sleep record can separate the night from
+# sedentary time. Each participant counts once.
 activity_mix <- daily |>
+  filter(sleep_logged) |>
+  group_by(id) |>
   summarise(
-    sedentary_minutes = mean(sedentary_minutes),
-    lightly_active_minutes = mean(lightly_active_minutes),
-    fairly_active_minutes = mean(fairly_active_minutes),
-    very_active_minutes = mean(very_active_minutes)
-  ) |>
-  pivot_longer(everything(), names_to = "activity_type", values_to = "avg_minutes") |>
-  mutate(
-    activity_type = factor(
-      activity_type,
-      levels = c(
-        "sedentary_minutes",
-        "lightly_active_minutes",
-        "fairly_active_minutes",
-        "very_active_minutes"
+    across(
+      c(
+        total_time_in_bed, sedentary_minutes, lightly_active_minutes,
+        fairly_active_minutes, very_active_minutes
       ),
-      labels = c(
-        "Sedentary",
-        "Lightly active",
-        "Fairly active",
-        "Very active"
-      )
+      mean
+    ),
+    .groups = "drop"
+  ) |>
+  summarise(participants = n(), across(-id, mean)) |>
+  pivot_longer(-participants, names_to = "activity_type", values_to = "avg_minutes") |>
+  mutate(
+    activity_type = recode(
+      activity_type,
+      total_time_in_bed = "In bed",
+      sedentary_minutes = "Sedentary",
+      lightly_active_minutes = "Lightly active",
+      fairly_active_minutes = "Fairly active",
+      very_active_minutes = "Very active"
     )
-  )
+  ) |>
+  select(activity_type, avg_minutes, participants)
 
 segment_summary <- daily |>
   group_by(engagement_segment) |>
