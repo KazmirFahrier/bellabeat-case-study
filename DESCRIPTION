@@ -1,7 +1,7 @@
 Package: bellabeatcasestudy
 Type: Project
 Title: Bellabeat Usage Intelligence
-Version: 3.0.0
+Version: 3.1.0
 Authors@R: person("Kazmir", "Fahrier", role = c("aut", "cre"), email = "109127042+KazmirFahrier@users.noreply.github.com")
 Description: Reproducible wearable usage intelligence using DuckDB SQL, R,
     participant weighted summaries, cluster bootstrap uncertainty, Power BI
@@ -11,7 +11,6 @@ Encoding: UTF-8
 Imports:
     digest,
     here,
-    janitor,
     lubridate,
     scales,
     tidyverse

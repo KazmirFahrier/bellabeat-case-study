@@ -10,7 +10,11 @@ permissions:
 
 jobs:
   analysis:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    env:
+      # R packages come from one dated CRAN snapshot, so a later release cannot change the results.
+      RSPM: https://packagemanager.posit.co/cran/__linux__/noble/2026-08-20
+      CRAN: https://packagemanager.posit.co/cran/2026-08-20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -20,6 +24,7 @@ jobs:
           cache: pip
       - uses: r-lib/actions/setup-r@v2
         with:
+          r-version: "4.6"
           use-public-rspm: true
       - uses: r-lib/actions/setup-r-dependencies@v2
       - name: Install SQL and document dependencies
