@@ -1,10 +1,14 @@
 check_name,actual_value,expected_value,passed,business_rule
-daily_duplicate_keys,0,0,TRUE,One row per participant and activity date
+daily_days_not_worn,72,72,TRUE,Days with calories but no steps and no active minutes are excluded
+daily_duplicate_keys,0,0,TRUE,The source has one row per participant and activity date
+daily_full_days,835,835,TRUE,Days used in the analysis: band worn and not the last recorded day
+daily_hourly_step_gaps,17,17,TRUE,Known full days whose hourly steps miss the daily total by more than 10 percent
+daily_last_days_cut_short,29,29,TRUE,Each participant's last recorded day is excluded
 daily_participants,33,33,TRUE,Verified source participant count
 daily_source_rows,940,940,TRUE,Source snapshot row count
-daily_valid_rows,936,936,TRUE,Exclude zero calorie placeholder days
+full_days_without_24_hours,0,0,TRUE,Every full day has 24 rows in the hourly file
 hourly_join_rows,22099,22099,TRUE,Hourly joins must preserve the verified row count
-hourly_null_keys,0,0,TRUE,Hourly participant and timestamp keys cannot be null
+hourly_null_keys,0,0,TRUE,Hourly participant and timestamp keys cannot be null in the source
 sleep_duplicate_rows,3,3,TRUE,Duplicate participant days are consolidated
 sleep_participants,24,24,TRUE,Verified source participant count
 sleep_source_rows,413,413,TRUE,Source snapshot row count

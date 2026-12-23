@@ -16,7 +16,7 @@ let
             {"activity_days", Int64.Type},
             {"avg_steps", type number},
             {"avg_active_minutes", type number},
-            {"avg_sedentary_hours", type number},
+            {"avg_sedentary_hours_sleep_days", type number},
             {"step_goal_rate", Percentage.Type},
             {"sleep_log_rate", Percentage.Type},
             {"weight_log_rate", Percentage.Type},
@@ -27,4 +27,4 @@ in
     Typed
 ```
 
-Use whole numbers for counts and hour fields, decimal numbers for estimates, percentages for rates, and text for identifiers. Keep participant identifiers as text so Power BI does not aggregate them.
+Use whole numbers for counts and hour fields, decimal numbers for estimates, percentages for rates, and text for identifiers. Keep participant labels as text so Power BI does not aggregate them. `avg_sedentary_hours_sleep_days` is empty for participants without a sleep record; leave those cells null so that averages skip them.

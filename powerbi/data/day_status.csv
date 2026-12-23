@@ -1,0 +1,5 @@
+day_status,days,participants,avg_steps,used_in_analysis
+Full day,835,33,8446.51377245509,TRUE
+Band not worn,72,12,0,FALSE
+"Last day, cut short",29,29,4372.310344827586,FALSE
+No calories recorded,4,4,0,FALSE

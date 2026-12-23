@@ -1,0 +1,8 @@
+iso_day_number,day_name,is_weekend
+1,Monday,FALSE
+2,Tuesday,FALSE
+3,Wednesday,FALSE
+4,Thursday,FALSE
+5,Friday,FALSE
+6,Saturday,TRUE
+7,Sunday,TRUE

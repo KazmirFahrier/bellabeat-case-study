@@ -1,5 +1,5 @@
-display_order,metric,value,display_value
-1,Participants,33,33
-2,Participant weighted daily steps,7555.809996858495,"7,556"
-3,Participant weighted sedentary hours,16.63091507374785,16.63
-4,Participant weighted 10k step day share,0.31117305633434655,31.1%
+display_order,metric,value,display_value,participants
+1,Participants,33,33,33
+2,Participant weighted daily steps,8062.41950596509,"8,062",33
+3,Sedentary hours on days with a sleep record,13.136080406875784,13.1,24
+4,Participant weighted 10k step day share,0.32772606667821497,32.8%,33
