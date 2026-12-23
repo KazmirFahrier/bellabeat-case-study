@@ -49,10 +49,10 @@ participant_metrics <- tribble(
   ) |>
   select(-column, -interval)
 
-# What each step of the full day rule changes. The first row is the rule used in the
-# first version of this project.
+# What each step of the full day rule changes. The first row is the rule used up to
+# version 3 of this project.
 day_rules <- list(
-  "Calories above zero (first version)" = filter(daily_audit, calories > 0),
+  "Calories above zero (rule up to version 3)" = filter(daily_audit, calories > 0),
   "Also exclude days when the band was not worn" =
     filter(daily_audit, calories > 0, total_steps + active_minutes > 0),
   "Also exclude each last day (full days)" = filter(daily_audit, day_status == "Full day")
@@ -176,7 +176,7 @@ hourly_participant <- hourly_user |>
   select(-participant_values, -ci)
 
 # Sleep association, for the night after the steps and for the night before them. The
-# first version used only the night before, because it matched equal calendar dates.
+# earlier versions used only the night before, because they matched equal calendar dates.
 minimum_nights <- 5
 
 sleep_models <- function(sleep_column, sleep_night) {

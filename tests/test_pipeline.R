@@ -56,7 +56,7 @@ stopifnot(steps$participants == 33)
 sedentary <- participant[participant$metric == "Sedentary hours on days with a sleep record", ]
 stopifnot(sedentary$participants == 24, abs(sedentary$estimate - 13.136) < 0.001)
 
-# The first row keeps the rule of the first version, so its published numbers must return.
+# The first row keeps the rule used up to version 3, so the numbers of version 3 must return.
 day_rules <- read_summary("summary_day_rule_comparison.csv")
 stopifnot(day_rules$days == c(936, 864, 835))
 stopifnot(abs(day_rules$avg_steps[1] - 7555.81) < 0.1, day_rules$participants_25_plus_days[1] == 29)

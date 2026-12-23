@@ -25,7 +25,7 @@ interval runs from minus 0.141 to 0.011. For the 376 nights after the steps, the
 0.014 hours, from minus 0.032 to 0.051. Once participant dependence is respected, the data does not
 establish a reliable activity and sleep association for either night.
 
-Version 3.1 corrects several numbers of the first published version, including the step average,
+Version 3.1 corrects several numbers of version 3 (August 2026), including the step average,
 which was 7,556. Section 7 lists each correction with its evidence.
 
 ## 1. Business question
@@ -91,8 +91,8 @@ The source and responsible use details are documented in [`DATA_CARD.md`](DATA_C
 
 ### Unit of evidence
 
-Each participant contributes one mean to participant weighted summaries. A person with 31 logged
-days therefore does not automatically receive more influence than a person with 20 logged days.
+Each participant contributes one mean to participant weighted summaries. A person with 30 full
+days therefore does not automatically receive more influence than a person with 20 full days.
 
 ### Uncertainty
 
@@ -112,7 +112,7 @@ time is therefore reported only for days with a sleep record.
 A sleep record is dated by the morning on which it ended. The record with the same date as the steps
 is the night before them, and the record of the next date is the night after. The night after answers
 the product question, whether an active day is followed by longer sleep. The night before is kept for
-comparison, because the first version of this report used it.
+comparison, because the earlier versions of this report used it.
 
 For each night, three models expose how the question changes:
 
@@ -256,7 +256,7 @@ sample.
 
 ## 7. Corrections in version 3.1
 
-| Topic | First version | Version 3.1 | Reason |
+| Topic | Version 3 | Version 3.1 | Reason |
 | --- | --- | --- | --- |
 | Days used | 936 | 835 | 72 days had no steps and no active minutes, and each person's last day stops partway |
 | Average daily steps | 7,556 (6,413 to 8,718) | 8,062 (6,980 to 9,176) | Follows from the day rule |
