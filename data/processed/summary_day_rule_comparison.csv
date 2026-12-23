@@ -1,4 +1,4 @@
 day_rule,days,participants,participants_25_plus_days,avg_steps,ci_low,ci_high,step_goal_rate
-Calories above zero (first version),936,33,29,7555.809997,6412.741672,8717.682574,0.311173
+Calories above zero (rule up to version 3),936,33,29,7555.809997,6412.741672,8717.682574,0.311173
 Also exclude days when the band was not worn,864,33,22,7913.631033,6850.097399,9016.661312,0.318024
 Also exclude each last day (full days),835,33,21,8062.419506,6980.095521,9176.206969,0.327726

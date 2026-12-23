@@ -34,7 +34,7 @@ Slicers, and the visuals that respond to them:
 
 Visuals:
 
-1. Weekday steps, active minutes, sedentary hours, and goal rate, from `participant_weekday`
+1. Weekday steps, active minutes, sedentary hours, and goal rate, from `participant_weekday`. Turn the total row off: without a weekday, `Weekday Steps` averages all 226 person and weekday rows and gives 8,117, not the headline 8,062
 2. Hourly steps and intensity, from `participant_hour`
 3. Participant full days versus average steps, from `participant_summary`
 4. Engagement segment counts and average days logged, from `participant_summary`

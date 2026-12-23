@@ -21,9 +21,9 @@ The analysis describes a small historical convenience sample. It does not claim 
 
 ## Corrections in version 3.1
 
-A review against the raw files found days and definitions that the first published version got wrong. The conclusions stand, but several numbers moved.
+A review against the raw files found days and definitions that the previous version (version 3, August 2026) got wrong. The conclusions stand, but several numbers moved.
 
-| What was wrong | First version | Now |
+| What was wrong | Version 3 | Version 3.1 |
 |---|---:|---:|
 | Days when the band was not worn, and each person's last day, which stops partway, counted as normal days | 936 days, 7,556 steps | 835 full days, 8,062 steps |
 | People with at least 25 usable days | 29 of 33 | 21 of 33 |
@@ -31,7 +31,7 @@ A review against the raw files found days and definitions that the first publish
 | Sleep was matched only to the night before the steps | minus 0.058 hours per 1,000 steps | 0.014 for the night after, minus 0.066 for the night before |
 | Weekdays were compared through overlapping intervals | No direct comparison | Paired differences inside the same person |
 
-The [full report](docs/REPORT.md) shows the evidence for each correction. `data/processed/summary_day_rule_comparison.csv` keeps the first rule beside the new one, so the change can be checked.
+The [full report](docs/REPORT.md) shows the evidence for each correction. `data/processed/summary_day_rule_comparison.csv` keeps the earlier rule beside the new one, so the change can be checked.
 
 ## Review the work
 

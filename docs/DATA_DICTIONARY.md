@@ -31,7 +31,7 @@ A day that fits two rows takes the first one that applies in this order: no calo
 
 | Field | Type | Definition | Null rule |
 |---|---|---|---|
-| `participant_id` | text | Anonymous participant key | Never null |
+| `participant_id` | text | Project label, P01 to P33 | Never null |
 | `activity_date` | date | Date of the activity record | Never null |
 | `total_steps` | number | Total recorded steps | Nonnegative |
 | `total_distance` | number | Total distance reported by the source | Nonnegative |
@@ -63,7 +63,7 @@ Both facts also contain `participant_id`. Sleep duplicate participant days are c
 
 | Field | Type | Definition | Null rule |
 |---|---|---|---|
-| `participant_id` | text | Anonymous participant key | Never null |
+| `participant_id` | text | Project label, P01 to P33 | Never null |
 | `activity_hour` | timestamp | Start of the recorded hour | Never null |
 | `hour_of_day` | integer | Hour from 0 through 23 | Never null |
 | `step_total` | number | Steps recorded in the hour | Nonnegative |
