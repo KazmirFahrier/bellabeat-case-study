@@ -1,5 +1,6 @@
-activity_type,avg_minutes
-Sedentary,989.2927350427354
-Lightly active,193.63675213675222
-Fairly active,13.622863247863245
-Very active,21.255341880341938
+activity_type,avg_minutes,participants
+In bed,420.1863750064624,24
+Sedentary,788.1648244125471,24
+Lightly active,211.36388363245086,24
+Fairly active,15.143464461716807,24
+Very active,22.12322706693231,24

@@ -1,41 +1,59 @@
 -- Produce participant grain KPIs and reusable coverage views.
 
-CREATE OR REPLACE TABLE participant_kpis AS
+-- One row per participant and full day, with the matching sleep and weight records.
+-- The device counts a night as sedentary time unless it also recorded that night as
+-- sleep, so sedentary time is only comparable on days with a sleep record.
+CREATE OR REPLACE VIEW vw_participant_day AS
 SELECT
-    activity.participant_id,
-    COUNT(*) AS activity_days,
-    AVG(activity.total_steps) AS avg_steps,
-    AVG(activity.active_minutes) AS avg_active_minutes,
-    AVG(activity.sedentary_hours) AS avg_sedentary_hours,
-    AVG(activity.step_goal_achieved::INTEGER) AS step_goal_rate,
-    COUNT(sleep.sleep_date)::DOUBLE / COUNT(*) AS sleep_log_rate,
-    COUNT(weight.weight_date)::DOUBLE / COUNT(*) AS weight_log_rate,
-    CASE
-        WHEN COUNT(*) <= 10 THEN 'Low (1-10 days)'
-        WHEN COUNT(*) <= 24 THEN 'Moderate (11-24 days)'
-        ELSE 'High (25+ days)'
-    END AS engagement_segment
+    activity.*,
+    sleep.total_minutes_asleep,
+    sleep.total_time_in_bed,
+    sleep.sleep_date IS NOT NULL AS has_sleep_record,
+    weight.weight_date IS NOT NULL AS has_weight_record,
+    CASE WHEN sleep.sleep_date IS NOT NULL THEN activity.sedentary_hours END
+        AS sedentary_hours_sleep_days
 FROM fact_daily_activity AS activity
 LEFT JOIN fact_daily_sleep AS sleep
     ON activity.participant_id = sleep.participant_id
    AND activity.activity_date = sleep.sleep_date
 LEFT JOIN fact_weight AS weight
     ON activity.participant_id = weight.participant_id
-   AND activity.activity_date = weight.weight_date
-GROUP BY activity.participant_id
-ORDER BY activity.participant_id;
+   AND activity.activity_date = weight.weight_date;
+
+CREATE OR REPLACE TABLE participant_kpis AS
+SELECT
+    participant_id,
+    COUNT(*) AS activity_days,
+    AVG(total_steps) AS avg_steps,
+    AVG(active_minutes) AS avg_active_minutes,
+    AVG(sedentary_hours_sleep_days) AS avg_sedentary_hours_sleep_days,
+    AVG(step_goal_achieved::INTEGER) AS step_goal_rate,
+    AVG(has_sleep_record::INTEGER) AS sleep_log_rate,
+    AVG(has_weight_record::INTEGER) AS weight_log_rate,
+    CASE
+        WHEN COUNT(*) <= 10 THEN 'Low (1-10 days)'
+        WHEN COUNT(*) <= 24 THEN 'Moderate (11-24 days)'
+        ELSE 'High (25+ days)'
+    END AS engagement_segment
+FROM vw_participant_day
+GROUP BY participant_id
+ORDER BY participant_id;
 
 CREATE OR REPLACE VIEW vw_dashboard_kpis AS
-SELECT 1 AS display_order, 'Participants' AS metric, COUNT(*)::DOUBLE AS value, '33' AS display_value
+SELECT 1 AS display_order, 'Participants' AS metric, COUNT(*)::DOUBLE AS value,
+       printf('%d', COUNT(*)) AS display_value, COUNT(*) AS participants
 FROM participant_kpis
 UNION ALL
-SELECT 2, 'Participant weighted daily steps', AVG(avg_steps), printf('%,.0f', AVG(avg_steps))
+SELECT 2, 'Participant weighted daily steps', AVG(avg_steps),
+       printf('%,.0f', AVG(avg_steps)), COUNT(avg_steps)
 FROM participant_kpis
 UNION ALL
-SELECT 3, 'Participant weighted sedentary hours', AVG(avg_sedentary_hours), printf('%.2f', AVG(avg_sedentary_hours))
+SELECT 3, 'Sedentary hours on days with a sleep record', AVG(avg_sedentary_hours_sleep_days),
+       printf('%.1f', AVG(avg_sedentary_hours_sleep_days)), COUNT(avg_sedentary_hours_sleep_days)
 FROM participant_kpis
 UNION ALL
-SELECT 4, 'Participant weighted 10k step day share', AVG(step_goal_rate), printf('%.1f%%', AVG(step_goal_rate) * 100)
+SELECT 4, 'Participant weighted 10k step day share', AVG(step_goal_rate),
+       printf('%.1f%%', AVG(step_goal_rate) * 100), COUNT(step_goal_rate)
 FROM participant_kpis
 ORDER BY display_order;
 

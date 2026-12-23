@@ -1,7 +1,9 @@
 check,value
-daily_rows,936
+daily_full_days,835
 daily_source_rows,940
-daily_rows_excluded,4
+daily_rows_excluded,105
+daily_days_not_worn,72
+daily_last_days_cut_short,29
 daily_users,33
 sleep_source_rows,413
 sleep_user_days,410
@@ -11,4 +13,4 @@ weight_user_days,67
 weight_users,8
 hourly_rows,22099
 daily_start,2016-04-12
-daily_end,2016-05-12
+daily_end,2016-05-11

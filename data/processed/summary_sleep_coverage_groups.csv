@@ -1,0 +1,4 @@
+sleep_coverage_group,participants,avg_sleep_coverage
+At least half of their days,16,0.855901
+Fewer than half of their days,8,0.143217
+No days with a sleep record,9,0

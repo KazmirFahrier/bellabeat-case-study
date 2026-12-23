@@ -1,4 +1,7 @@
-estimand,estimate_hours_per_1000_steps,ci_low,ci_high,participants,observations,method
-Naive day level association,-0.084911,-0.128804,-0.041018,18,394,Ordinary least squares; repeated days treated as independent
-Within participant association,-0.057915,-0.127428,0.015384,18,394,Participant fixed effects with participant cluster bootstrap
-Between participant association,-0.075615,-0.346158,0.194928,18,18,Regression of participant level means
+sleep_night,estimand,estimate_hours_per_1000_steps,ci_low,ci_high,participants,observations,method
+Night after the steps,Naive day level association,-0.031045,-0.076003,0.013912,17,376,Ordinary least squares; repeated days treated as independent
+Night after the steps,Within participant association,0.014217,-0.031842,0.051364,17,376,Participant fixed effects with participant cluster bootstrap
+Night after the steps,Between participant association,-0.047665,-0.375935,0.280605,17,17,Regression of participant level means
+Night before the steps,Naive day level association,-0.087536,-0.13327,-0.041803,18,382,Ordinary least squares; repeated days treated as independent
+Night before the steps,Within participant association,-0.066418,-0.140998,0.011034,18,382,Participant fixed effects with participant cluster bootstrap
+Night before the steps,Between participant association,-0.060889,-0.329917,0.208139,18,18,Regression of participant level means

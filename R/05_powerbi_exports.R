@@ -18,6 +18,18 @@ data_quality <- read_processed("sql_quality_checks.csv")
 evidence <- read_processed("summary_sleep_association.csv")
 sensitivity <- read_processed("summary_estimand_sensitivity.csv")
 
+# Dimensions and person level tables, so that the usage page can filter by weekday,
+# daypart, and engagement segment. Participants appear as project labels only.
+dim_weekday <- read_processed("dim_weekday.csv")
+dim_hour <- read_processed("dim_hour.csv")
+participant_weekday <- read_processed("sql_participant_weekday.csv")
+participant_hour <- read_processed("sql_participant_hour.csv")
+
+day_status <- read_processed("sql_day_status.csv")
+business_rules <- read_processed("sql_business_rules.csv")
+weekday_differences <- read_processed("summary_weekday_differences.csv")
+product_experiments <- read_processed("product_experiments.csv")
+
 weekday_activity <- read_processed("sql_weekday_usage.csv") |>
   left_join(
     read_processed("summary_weekday_participant.csv") |>
@@ -41,7 +53,15 @@ exports <- list(
   "engagement_segments.csv" = engagement_segments,
   "evidence.csv" = evidence,
   "sensitivity.csv" = sensitivity,
-  "data_quality.csv" = data_quality
+  "data_quality.csv" = data_quality,
+  "dim_weekday.csv" = dim_weekday,
+  "dim_hour.csv" = dim_hour,
+  "participant_weekday.csv" = participant_weekday,
+  "participant_hour.csv" = participant_hour,
+  "day_status.csv" = day_status,
+  "business_rules.csv" = business_rules,
+  "weekday_differences.csv" = weekday_differences,
+  "product_experiments.csv" = product_experiments
 )
 
 walk2(exports, names(exports), function(data, filename) {

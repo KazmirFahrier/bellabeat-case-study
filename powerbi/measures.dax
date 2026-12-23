@@ -7,8 +7,11 @@ AVERAGE ( participant_summary[avg_steps] )
 Participant Weighted Active Minutes =
 AVERAGE ( participant_summary[avg_active_minutes] )
 
-Participant Weighted Sedentary Hours =
-AVERAGE ( participant_summary[avg_sedentary_hours] )
+Sedentary Hours on Sleep Days =
+AVERAGE ( participant_summary[avg_sedentary_hours_sleep_days] )
+
+Participants with Sedentary Hours =
+COUNT ( participant_summary[avg_sedentary_hours_sleep_days] )
 
 10K Step Day Share =
 AVERAGE ( participant_summary[step_goal_rate] )
@@ -18,6 +21,24 @@ AVERAGE ( participant_summary[sleep_log_rate] )
 
 Weight Log Share =
 AVERAGE ( participant_summary[weight_log_rate] )
+
+Weekday Steps =
+AVERAGE ( participant_weekday[avg_steps] )
+
+Weekday Active Minutes =
+AVERAGE ( participant_weekday[avg_active_minutes] )
+
+Weekday Sedentary Hours on Sleep Days =
+AVERAGE ( participant_weekday[avg_sedentary_hours_sleep_days] )
+
+Weekday 10K Step Day Share =
+AVERAGE ( participant_weekday[step_goal_rate] )
+
+Hourly Steps =
+AVERAGE ( participant_hour[avg_steps] )
+
+Hourly Intensity =
+AVERAGE ( participant_hour[avg_intensity] )
 
 Quality Checks Passed =
 COUNTROWS ( FILTER ( data_quality, data_quality[passed] = TRUE () ) )

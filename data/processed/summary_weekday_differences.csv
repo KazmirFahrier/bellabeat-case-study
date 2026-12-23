@@ -1,0 +1,7 @@
+highest_day,compared_with,avg_difference_steps,ci_low,ci_high,participants,participants_higher
+Saturday,Sunday,1299.893229,133.527995,2521.75,32,19
+Saturday,Friday,1072.348958,-283.236589,2380.107878,32,21
+Saturday,Wednesday,647.604687,-535.904583,1853.355182,32,21
+Saturday,Monday,645.393229,-725.588607,2052.052474,32,17
+Saturday,Thursday,297.25,-1085.860286,1661.242773,32,17
+Saturday,Tuesday,193.916667,-1153.702643,1534.244635,32,18
